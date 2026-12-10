@@ -1171,9 +1171,7 @@
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
     color: inherit; text-decoration: none;
-    transition: transform .3s cubic-bezier(.22,.9,.28,1), box-shadow .3s ease;
   }
-  a.proj-card:hover{ transform: translateY(-3px); }
   .proj-thumb{
     position: relative; overflow: hidden;
     aspect-ratio: 16 / 10;
@@ -1187,6 +1185,23 @@
     background: radial-gradient(120% 80% at 15% 0%, rgba(255,255,255,.45), transparent 55%);
     pointer-events: none;
   }
+  /* Real photos/videos keep their own shape: nothing is cropped */
+  .proj-thumb.has-media{
+    aspect-ratio: auto; background: none; box-shadow: none; overflow: visible;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .proj-thumb.has-media::after{ display: none; }
+  .proj-thumb.has-media img,
+  .proj-thumb.has-media video{
+    position: static; inset: auto; z-index: auto;
+    display: block;
+    width: auto; height: auto;
+    max-width: 100%; max-height: min(440px, 70vh);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px -14px rgba(40,50,120,.45);
+    object-fit: contain;
+  }
+  .proj-thumb.has-media video{ width: 100%; background: #000; }
   .proj-thumb video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; z-index: 2; }
   .proj-thumb img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .proj-thumb-ph{
@@ -1212,7 +1227,7 @@
   .proj-meta{ font-family: 'IBM Plex Mono', monospace; font-size: .74rem; letter-spacing: .02em; color: var(--muted); }
   .proj-desc{ margin: 0; color: var(--muted); font-size: .95rem; }
   .proj-link{
-    justify-self: start; margin-top: .15rem;
+    justify-self: start; margin-top: .15rem; text-decoration: none;
     font-family: 'IBM Plex Mono', monospace; font-size: .8rem;
     color: var(--duke); border-bottom: 1px solid var(--accent); padding-bottom: 1px;
   }
@@ -2055,9 +2070,8 @@
       wrap.className = 'proj-list';
       list.forEach(it => {
         const hasLink = !!it.link;
-        const card = document.createElement(hasLink ? 'a' : 'div');
+        const card = document.createElement('div');
         card.className = 'proj-card';
-        if (hasLink){ card.href = it.link; card.target = '_blank'; card.rel = 'noopener'; }
         const [c1, c2] = CAT_COLORS[it.cat] || CAT_COLORS.hybrid;
         const thumb = it.video
           ? `<video src="${it.video}"${it.img ? ` poster="${it.img}"` : ''} controls muted playsinline preload="metadata"></video>`
@@ -2065,12 +2079,14 @@
             ? `<img src="${it.img}" alt="" loading="lazy" onerror="this.outerHTML='<span class=proj-thumb-ph>Photo</span>'">`
             : `<span class="proj-thumb-ph">Photo / video</span>`;
         card.innerHTML = `
-          <div class="proj-thumb" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>
+          <div class="proj-thumb${(it.img || it.video) ? ' has-media' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>
           <div class="proj-body">
             <h4 class="proj-title">${it.title}</h4>
             ${it.course ? `<span class="proj-meta">${it.term} \u00b7 ${it.course}</span>` : ''}
             <p class="proj-desc">${it.desc}</p>
-            <span class="proj-link${hasLink ? '' : ' is-todo'}"${hasLink || !it.course ? '' : ' hidden'}>${hasLink ? (it.linkLabel || 'View project \u2192') : (it.course ? '' : 'Add link')}</span>
+            ${hasLink
+              ? `<a class="proj-link" href="${it.link}" target="_blank" rel="noopener">${it.linkLabel || 'View project \u2192'}</a>`
+              : (it.course ? '' : '<span class="proj-link is-todo">Add link</span>')}
           </div>`;
         wrap.appendChild(card);
       });
