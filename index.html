@@ -1188,7 +1188,7 @@
   /* Real photos/videos keep their own shape: nothing is cropped */
   .proj-thumb.has-media{
     aspect-ratio: auto; background: none; box-shadow: none; overflow: visible;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
   }
   .proj-thumb.has-media::after{ display: none; }
   .proj-thumb.has-media img,
@@ -1202,6 +1202,15 @@
     object-fit: contain;
   }
   .proj-thumb.has-media video{ width: 100%; background: #000; }
+  /* Several photos/videos in one entry: text first, then a gallery across the full card width */
+  .proj-card:has(.proj-thumb.multi){ grid-template-columns: 1fr; }
+  .proj-card:has(.proj-thumb.multi) .proj-body{ order: -1; padding: .35rem .5rem 0; }
+  .proj-thumb.multi{
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: .85rem; align-items: start; justify-items: start;
+  }
+  .proj-thumb.multi img, .proj-thumb.multi video{ max-height: min(340px, 60vh); }
+  .proj-thumb.multi video{ width: 100%; }
   .proj-thumb video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; z-index: 2; }
   .proj-thumb img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .proj-thumb-ph{
@@ -1437,7 +1446,6 @@
         <h2>Projects</h2>
         <p class="proj-intro">A timeline of course projects I've built, from undergraduate coursework at Georgia Tech to graduate coursework at Duke.</p>
       </div>
-      <p class="placeholder-note reveal">The Graduate Projects below are placeholder entries — send over real titles, years, images, descriptions, and links and I'll swap them in.</p>
 
       <div class="proj-group reveal">
         <div class="subsection-head"><h3>Graduate Projects</h3></div>
@@ -2006,49 +2014,52 @@
     }
   ];
 
-  // Placeholder project entries \u2014 swap for real titles, years, images and links.
-  // Each entry: year, cat ('hardware' | 'software' | 'hybrid'), title, desc, img (optional URL), video (optional .mp4 URL), link (optional URL).
+  // Course projects. Each entry: year, term, course, title, desc,
+  //   media: [ 'images/projects/a.png', 'files/projects/b.mp4', ... ]  (photos and videos; any number, shown uncropped)
+  //   link / linkLabel: optional PDF. Photos live in images/projects/, PDFs and videos in files/projects/.
   // Entries are grouped by year automatically; set PROJECTS_NEWEST_FIRST to false for oldest-first.
   const PROJECTS_NEWEST_FIRST = true;
-  const mkPH = (years, cats, school) => years.map((y, i) => ({
-    year: y, cat: cats[i % cats.length],
-    title: `${school} Project ${String(i + 1).padStart(2, '0')}`,
-    desc: 'Placeholder \u2014 send over the real project title, a one- or two-sentence description, an image, and a link and I\u2019ll swap it in.',
-    img: null, link: null
-  }));
-  const gradProjectsTL = mkPH([2025, 2025, 2024, 2024, 2023], ['hybrid', 'software', 'hardware'], 'Graduate');
-  // Undergraduate (Georgia Tech, Biomedical Engineering major / Robotics minor).
-  // Images live in images/projects/, PDFs in files/projects/ (next to index.html).
   const IMG = 'images/projects/', PDF = 'files/projects/';
+
+  const gradProjectsTL = [
+    { year: 2022, cat: 'hybrid', term: 'Fall 2022', course: 'ME 555: Intro to Robotics',
+      title: 'UR5e Motion Planning: Mixing Bead-Filled Cups',
+      desc: 'Motion planning and code implementation on a UR5e robot to simulate mixing liquids: pick up two of three cups of colored beads, pour them into an empty fourth cup, and swirl it. Developed and tested in Gazebo and Rviz simulations before running on the physical robot.',
+      media: [PDF + 'g1_video_simulation1.mp4', PDF + 'g1_1and2.mp4', IMG + 'g1_results.png'],
+      link: PDF + 'Final_Project_WriteUp.pdf', linkLabel: 'Final write-up PDF \u2192' }
+  ];
+
+  // Undergraduate (Georgia Tech, Biomedical Engineering major / Robotics minor).
+  // A PDF link is only set once the file exists in files/projects/ (otherwise the link would 404).
   const ugProjectsTL = [
     { year: 2021, cat: 'hardware', term: 'Spring 2021', course: 'Interdisciplinary Senior Design Capstone',
       title: 'Patient-Specific 3D-Printable Craniofacial Implants',
       desc: 'Collaborated with three Mechanical Engineering students, three surgeons, and restor3D to design and test 3D-printed craniofacial implants under FDA 510K guidelines. restor3D 3D-prints biocompatible bone implants.',
-      img: null, video: PDF + 'implant_process.mp4', link: null },
+      media: [PDF + 'implant_process.mp4'], link: null },
     { year: 2021, cat: 'software', term: 'Spring 2021', course: 'Intro to Medical Image Processing',
       title: 'Breast Cancer Cell Image Classifier',
       desc: 'Trained three classification algorithms (K-Nearest Neighbors, SVM, Deep Neural Network) to classify microscope images of breast cells as healthy tissue, stroma, or necrosis.',
-      img: null, link: PDF + 'breast-cancer-cell-classifier.pdf', linkLabel: 'Report PDF \u2192' },
+      media: [], link: PDF + 'breast-cancer-cell-classifier.pdf', linkLabel: 'Report PDF \u2192' },
     { year: 2020, cat: 'hardware', term: 'Spring 2020', course: 'Biomedical Instrumentation',
       title: 'Drowsy Driving Detection at the Steering Wheel',
       desc: 'A closed-loop system to detect drivers falling asleep and prevent drowsy-driving accidents, using blood pressure and galvanic skin response.',
-      img: IMG + 'drowsy-driving-detection.png', link: PDF + 'drowsy-driving-detection.pdf', linkLabel: 'Presentation PDF \u2192' },
+      media: [IMG + 'drowsy-driving-detection.png'], link: null /* add PDF + 'drowsy-driving-detection.pdf' once uploaded */, linkLabel: 'Presentation PDF \u2192' },
     { year: 2020, cat: 'software', term: 'Spring 2020', course: 'Machine Learning',
       title: 'Spotify Song Classifier (3 Algorithms)',
       desc: 'Tested three algorithms (random forest, support vector machine (SVM) with a nonlinear kernel, and a neural network) to find the best predictor of whether a user would like a song, based on previously liked songs.',
-      img: null, link: PDF + 'spotify-song-classifier.pdf', linkLabel: 'Report PDF \u2192' },
+      media: [IMG + 'ml_project.png'], link: null /* add PDF + 'spotify-song-classifier.pdf' once uploaded */, linkLabel: 'Report PDF \u2192' },
     { year: 2019, cat: 'hybrid', term: 'Fall 2019', course: 'Quantitative Engineering Physiology Lab I',
       title: 'Impact of Colored LED Stimuli on Stress Responses',
       desc: 'Studied the effects of the colors red, green, and blue on emotion, measured with galvanic skin response (skin conductance from perspiration).',
-      img: IMG + 'led-stress-response.png', link: PDF + 'led-stress-response.pdf', linkLabel: 'Report PDF \u2192' },
+      media: [IMG + 'led-stress-response.png', IMG + 'led-stress-2.png'], link: null /* add PDF + 'led-stress-response.pdf' once uploaded */, linkLabel: 'Report PDF \u2192' },
     { year: 2019, cat: 'hardware', term: 'Spring 2019', course: 'Intro to Biomedical Engineering Design',
       title: 'Pill Pal \u2014 Assistive Device',
       desc: 'Designed, 3D-printed, and assembled a pill-swallowing assistive device for the elderly population with dysphagia. Obtained consent to test the device at a local retirement home and received valuable user feedback.',
-      img: null, link: PDF + 'pill-pal.pdf', linkLabel: 'Presentation PDF \u2192' },
+      media: [IMG + 'pill_pal.jpg'], link: null /* add PDF + 'pill-pal.pdf' once uploaded */, linkLabel: 'Presentation PDF \u2192' },
     { year: 2018, cat: 'hybrid', term: 'Spring 2018', course: 'Problems in Biomedical Engineering',
       title: 'Febrile Seizure Detection Sleeve',
       desc: 'Designed and developed a wearable sleeve with sensors to detect irregular heart rates and temperature spikes, to predict the onset of infant febrile seizures.',
-      img: IMG + 'febrile-seizure-sleeve.png', link: PDF + 'febrile-seizure-sleeve.pdf', linkLabel: 'Presentation PDF \u2192' }
+      media: [IMG + 'febrile-seizure-sleeve.png', IMG + 'febrile_2.png'], link: PDF + 'febrile-seizure-sleeve.pdf', linkLabel: 'Presentation PDF \u2192' }
   ];
 
   const CAT_COLORS = {
@@ -2073,13 +2084,15 @@
         const card = document.createElement('div');
         card.className = 'proj-card';
         const [c1, c2] = CAT_COLORS[it.cat] || CAT_COLORS.hybrid;
-        const thumb = it.video
-          ? `<video src="${it.video}"${it.img ? ` poster="${it.img}"` : ''} controls muted playsinline preload="metadata"></video>`
-          : it.img
-            ? `<img src="${it.img}" alt="" loading="lazy" onerror="this.outerHTML='<span class=proj-thumb-ph>Photo</span>'">`
-            : `<span class="proj-thumb-ph">Photo / video</span>`;
+        const media = it.media || [];
+        const isVideo = src => /\.(mp4|webm|mov|m4v)$/i.test(src);
+        const thumb = media.length
+          ? media.map(src => isVideo(src)
+              ? `<video src="${src}" controls muted playsinline preload="metadata"></video>`
+              : `<img src="${src}" alt="" loading="lazy">`).join('')
+          : `<span class="proj-thumb-ph">Photo / video</span>`;
         card.innerHTML = `
-          <div class="proj-thumb${(it.img || it.video) ? ' has-media' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>
+          <div class="proj-thumb${media.length ? ' has-media' : ''}${media.length > 1 ? ' multi' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>
           <div class="proj-body">
             <h4 class="proj-title">${it.title}</h4>
             ${it.course ? `<span class="proj-meta">${it.term} \u00b7 ${it.course}</span>` : ''}
