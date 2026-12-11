@@ -2015,11 +2015,11 @@
   ];
 
   // Course projects. Each entry: year, term, course, title, desc,
-  //   media: [ 'images/projects/a.png', 'files/projects/b.mp4', ... ]  (photos and videos; any number, shown uncropped)
-  //   link / linkLabel: optional PDF. Photos live in images/projects/, PDFs and videos in files/projects/.
+  //   media: [ 'a.png', 'b.mp4', ... ]  (photos and videos; any number, shown uncropped)
+  //   link / linkLabel: optional PDF. Photos, videos and PDFs all live in the projects/ folder.
   // Entries are grouped by year automatically; set PROJECTS_NEWEST_FIRST to false for oldest-first.
   const PROJECTS_NEWEST_FIRST = true;
-  const IMG = 'images/projects/', PDF = 'files/projects/';
+  const IMG = 'projects/', PDF = 'projects/';   // everything (photos, videos, PDFs) lives in the one projects/ folder
 
   const gradProjectsTL = [
     { year: 2022, cat: 'hybrid', term: 'Fall 2022', course: 'ME 555: Intro to Robotics',
@@ -2030,7 +2030,7 @@
   ];
 
   // Undergraduate (Georgia Tech, Biomedical Engineering major / Robotics minor).
-  // A PDF link is only set once the file exists in files/projects/ (otherwise the link would 404).
+  // A PDF link is only set once the file exists in projects/ (otherwise the link would 404).
   const ugProjectsTL = [
     { year: 2021, cat: 'hardware', term: 'Spring 2021', course: 'Interdisciplinary Senior Design Capstone',
       title: 'Patient-Specific 3D-Printable Craniofacial Implants',
@@ -2039,7 +2039,7 @@
     { year: 2021, cat: 'software', term: 'Spring 2021', course: 'Intro to Medical Image Processing',
       title: 'Breast Cancer Cell Image Classifier',
       desc: 'Trained three classification algorithms (K-Nearest Neighbors, SVM, Deep Neural Network) to classify microscope images of breast cells as healthy tissue, stroma, or necrosis.',
-      media: [], link: PDF + 'breast-cancer-cell-classifier.pdf', linkLabel: 'Report PDF \u2192' },
+      media: [IMG + 'ml_project.png'], link: PDF + 'breast-cancer-cell-classifier.pdf', linkLabel: 'Report PDF \u2192' },
     { year: 2020, cat: 'hardware', term: 'Spring 2020', course: 'Biomedical Instrumentation',
       title: 'Drowsy Driving Detection at the Steering Wheel',
       desc: 'A closed-loop system to detect drivers falling asleep and prevent drowsy-driving accidents, using blood pressure and galvanic skin response.',
@@ -2047,7 +2047,7 @@
     { year: 2020, cat: 'software', term: 'Spring 2020', course: 'Machine Learning',
       title: 'Spotify Song Classifier (3 Algorithms)',
       desc: 'Tested three algorithms (random forest, support vector machine (SVM) with a nonlinear kernel, and a neural network) to find the best predictor of whether a user would like a song, based on previously liked songs.',
-      media: [IMG + 'ml_project.png'], link: null /* add PDF + 'spotify-song-classifier.pdf' once uploaded */, linkLabel: 'Report PDF \u2192' },
+      media: [], link: null /* add PDF + 'spotify-song-classifier.pdf' once uploaded */, linkLabel: 'Report PDF \u2192' },
     { year: 2019, cat: 'hybrid', term: 'Fall 2019', course: 'Quantitative Engineering Physiology Lab I',
       title: 'Impact of Colored LED Stimuli on Stress Responses',
       desc: 'Studied the effects of the colors red, green, and blue on emotion, measured with galvanic skin response (skin conductance from perspiration).',
