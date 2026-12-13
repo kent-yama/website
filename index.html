@@ -2037,7 +2037,7 @@
     { year: 2023, cat: 'software', term: 'Spring 2023', course: 'Data-Driven Dynamics',
       title: 'Data-Driven Forward and Inverse Kinematic Model for Concentric Tube Robots',
       desc: 'Trained feed-forward neural networks (PyTorch) on a 100,000-point dataset from a three-tube concentric tube robot to predict end-effector pose from joint values, and joint values from pose. Normalizing the inputs cut position error from about 0.2 mm to near zero, while inverse kinematics, especially joint rotations, proved much harder to learn.',
-      media: [], link: PDF + 'Data_Driven_Dynamics_Final_Project.pdf', linkLabel: 'Report PDF →' },
+      media: [IMG + 'ctr-kinematics.svg'], link: PDF + 'Data_Driven_Dynamics_Final_Project.pdf', linkLabel: 'Report PDF →' },
     { year: 2023, cat: 'software', term: 'Spring 2023', course: 'Model Predictive Control',
       title: 'Model Predictive Control of a Pendulum on a Cart',
       desc: 'Implemented a batch-method model predictive controller for an inverted pendulum on a spring-damper cart, and mapped the region of states from which it stays feasible (about 5% of the full space once constraints were applied). Tested robustness to sensor noise and model-parameter error, which hurt most when parameters were underestimated.',
