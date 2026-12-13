@@ -1247,6 +1247,9 @@
     .proj-card{ grid-template-columns: 1fr; }
     .proj-body{ padding: 0 .35rem .35rem; }
   }
+
+  /* Experience cards: description paragraphs hidden for a lighter look (delete this rule to bring them back) */
+  #experience .card > p:not(.card-keywords){ display:none; }
 </style>
 <script>
   try{ if(localStorage.getItem('siteMode')==='kento') document.documentElement.setAttribute('data-mode','kento'); }catch(e){}
