@@ -1250,6 +1250,33 @@
 
   /* Experience cards: description paragraphs hidden for a lighter look (delete this rule to bring them back) */
   #experience .card > p:not(.card-keywords){ display:none; }
+
+  .card p.card-org{ font-family:'IBM Plex Mono', monospace; font-size:.74rem; letter-spacing:.01em; color: var(--duke); margin: -.15rem 0 .6rem; flex-grow: 0 !important; line-height:1.5; }
+
+  .proj-card.no-thumb{ grid-template-columns: 1fr; }
+  .proj-card.no-thumb .proj-body{ padding: .35rem .5rem; }
+
+  .proj-card.has-icon{ position: relative; }
+  .proj-card.has-icon .proj-body{ padding-right: calc(1.1rem + var(--n, 1) * 3rem); }
+  .proj-icons{ position: absolute; top: .9rem; right: .9rem; display: flex; gap: .45rem; }
+  .proj-icon{
+    width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    display: grid; place-items: center; color: #fff;
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 8px 18px -8px rgba(40,50,110,.45), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .proj-icon svg{ width: 1.3rem; height: 1.3rem; }
+  .proj-icon.ic-book{ background: linear-gradient(145deg, #4fdba8, #1f9d6f); }       /* teaching & tutoring: green  */
+  .proj-icon.ic-microscope{ background: linear-gradient(145deg, #6ea6ff, #3a68d8); } /* research: blue              */
+  .proj-icon.ic-robot{ background: linear-gradient(145deg, #b698f7, #7b52d6); }      /* robotics: purple            */
+
+  @media (max-width: 640px){
+    .proj-card.has-icon .proj-icons{ position: static; padding: .35rem .5rem 0; }
+    .proj-card.has-icon .proj-body{ padding-right: .5rem; }
+    .proj-card.has-icon .proj-icon{ width: 2.2rem; height: 2.2rem; }
+  }
+
+  .proj-meta .is-current{ color: #3a68d8; font-weight: 600; }
 </style>
 <script>
   try{ if(localStorage.getItem('siteMode')==='kento') document.documentElement.setAttribute('data-mode','kento'); }catch(e){}
@@ -1466,19 +1493,10 @@
   <section id="teaching" data-only="kent" data-page="teaching">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2>Teaching</h2>
+        <h2>Teaching and Mentoring</h2>
       </div>
-      <div class="card-grid reveal">
-        <div class="card">
-          <span class="tag">2024 — Present</span>
-          <h3>Engineering Lead, SEAL</h3>
-          <p>Duke Department of Surgery's Surgical Education and Activities Lab — leading engineering efforts for surgical training tools.</p>
-        </div>
-        <div class="card">
-          <span class="tag">2024 — Present</span>
-          <h3>Bass Connections — Surgical Simulator Curriculum</h3>
-          <p>Awarded the Duke Bass Connections Health Policy and Innovation Award to develop a course on building high-fidelity surgical simulators for surgical training.</p>
-        </div>
+      <div class="proj-group reveal">
+        <div class="proj-timeline" id="proj-teach"></div>
       </div>
     </div>
   </section>
@@ -2093,7 +2111,62 @@
     software: ['#5b7be0', '#7a5fd8'],
     hybrid:   ['#2aa6b4', '#8a63d6']
   };
-  function renderProjectTimeline(el, items){
+  // Teaching & mentoring. Same fields as projects (no media): year groups are built from `year`.
+  const teachingTL = [
+    { year: 2024, term: '2024 \u2013 Present', course: 'Duke Surgery \u00b7 Surgical Education and Activities Lab (SEAL)',
+      title: 'Engineering Lead, SEAL', icon: ['book'],
+      desc: 'Duke Department of Surgery\u2019s Surgical Education and Activities Lab \u2014 leading engineering efforts for surgical training tools.' },
+    { year: 2024, term: '2024 \u2013 Present', course: 'Duke Bass Connections',
+      title: 'Bass Connections \u2014 Surgical Simulator Curriculum', icon: ['microscope', 'robot', 'book'],
+      desc: 'Awarded the Duke Bass Connections Health Policy and Innovation Award to develop a course on building high-fidelity surgical simulators for surgical training.' },
+    { year: 2023, term: 'Aug. 2023 \u2013 Present', course: 'Duke Brain Tool Lab',
+      title: 'Graduate Research Mentor', icon: ['microscope', 'robot', 'book'],
+      desc: 'Mentored projects for undergraduate and master\u2019s students in mechanical design and phantom modeling.',
+      link: 'https://www.braintoollab.com/', linkLabel: 'Visit lab site \u2192' },
+    { year: 2023, term: '2023 \u2013 Present', course: 'Top Tier Admissions (virtual)',
+      title: 'STEM Tutor', icon: ['book'],
+      desc: 'Tutoring students in STEM subjects through Top Tier Admissions\u2019 virtual, one-on-one academic tutoring program.',
+      link: 'https://toptieradmissions.com/programs/academic-tutoring/', linkLabel: 'Visit site \u2192' },
+    { year: 2022, term: 'June 2022 \u2013 2023', course: 'Chandler Learning Center (virtual)',
+      title: 'VIP and Master Tutor', icon: ['book'],
+      desc: 'Tutored students from 6th grade through college in Algebra 1, AP Physics 1, SAT, IB Science, and Multivariable Calculus.',
+      link: 'https://www.chandlerlearningcenter.com/home', linkLabel: 'Visit site \u2192' },
+    { year: 2022, term: 'May \u2013 Aug. 2022', course: 'C2 Education \u00b7 Cumming, GA',
+      title: 'AP STEM, SAT, ACT Tutor', icon: ['book'],
+      desc: 'Tutored high school students in SAT Math, ACT Math and Science, Algebra 2, and AP Calculus BC.',
+      link: 'https://www.c2educate.com/locations/cumming-ga/', linkLabel: 'Visit site \u2192' },
+    { year: 2022, term: 'Jan. \u2013 May 2022', course: 'Children\u2019s Healthcare of Atlanta \u00b7 Atlanta, GA',
+      title: 'Volunteer Hospital Tutor', icon: ['book'],
+      desc: 'Tutored students from pre-K through 12th grade in addition, geometry, English essay revising, and AP Chemistry.',
+      link: 'https://www.choa.org/', linkLabel: 'Visit site \u2192' },
+    { year: 2020, term: 'April 2020 \u2013 May 2021', course: 'Georgia Tech Undergraduate Research Opportunities \u00b7 Atlanta, GA',
+      title: 'Undergraduate Research Ambassador', icon: ['microscope', 'book'],
+      desc: 'Organized and led professional development workshops, helped undergraduates find research experiences, and promoted the value of research.',
+      link: 'https://undergradresearch.gatech.edu/content/undergraduate-research-ambassadors', linkLabel: 'Visit site \u2192' },
+    { year: 2019, term: 'Aug. 2019 \u2013 May 2020', course: 'Team Brain Waves \u00b7 Irvine, CA',
+      title: 'FIRST Lego League (FLL) Mentor', icon: ['robot', 'book'],
+      desc: 'Mentored a middle school team through design roadblocks and advanced programming, and taught robotics skills such as robust design, line-following, and presentation.',
+      link: 'https://www.firstlegoleague.org/', linkLabel: 'Visit site \u2192' },
+    { year: 2018, term: 'Aug. 2018 \u2013 May 2021', course: 'Wonderland Math (virtual)',
+      title: 'Advanced Instructor', icon: ['book'],
+      desc: 'Taught fundamental math principles to elementary school students.',
+      link: 'https://www.wonderlandmath.live/', linkLabel: 'Visit site \u2192' },
+    { year: 2017, term: 'May \u2013 Aug. 2017', course: 'iD Tech \u00b7 Los Angeles, CA',
+      title: 'Summer Instructor', icon: ['robot', 'book'],
+      desc: 'Created curricula and taught engineering and robotics to students in grades 6 through 12, including Arduino, coding, and VEX Robotics.',
+      link: 'https://www.idtech.com/', linkLabel: 'Visit site \u2192' }
+  ];
+
+  const TL_LABELS = { book: 'Teaching & tutoring', robot: 'Robotics', microscope: 'Research' };
+  const TL_ICONS = {
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    robot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
+    microscope: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>'
+  };
+
+  function renderProjectTimeline(el, items, opts){
+    opts = opts || {};
+    const noun = opts.noun || 'project';
     el.innerHTML = '';
     const byYear = {};
     items.forEach(it => { (byYear[it.year] = byYear[it.year] || []).push(it); });
@@ -2102,13 +2175,15 @@
       const list = byYear[y];
       const row = document.createElement('div');
       row.className = 'proj-year-row';
-      row.innerHTML = `<div class="proj-year"><span class="proj-year-num">${y}</span><span class="proj-year-count">${list.length} project${list.length === 1 ? '' : 's'}</span></div>`;
+      row.innerHTML = `<div class="proj-year"><span class="proj-year-num">${y}</span><span class="proj-year-count">${list.length} ${noun}${list.length === 1 ? '' : 's'}</span></div>`;
       const wrap = document.createElement('div');
       wrap.className = 'proj-list';
       list.forEach(it => {
         const hasLink = !!it.link;
         const card = document.createElement('div');
-        card.className = 'proj-card';
+        card.className = 'proj-card' + (opts.textOnly ? ' no-thumb' : '');
+        const icons = [].concat(it.icon || []).filter(k => TL_ICONS[k]);
+        if (icons.length) { card.classList.add('has-icon'); card.style.setProperty('--n', icons.length); }
         const [c1, c2] = CAT_COLORS[it.cat] || CAT_COLORS.hybrid;
         const media = it.media || [];
         const isVideo = src => /\.(mp4|webm|mov|m4v)$/i.test(src);
@@ -2119,10 +2194,11 @@
           ? media.map(m => Array.isArray(m) ? `<div class="proj-stack">${m.map(one).join('')}</div>` : one(m)).join('')
           : `<span class="proj-thumb-ph">Photo / video</span>`;
         card.innerHTML = `
-          <div class="proj-thumb${media.length ? ' has-media' : ''}${media.length > 1 ? ' multi' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>
+          ${opts.textOnly ? '' : `<div class="proj-thumb${media.length ? ' has-media' : ''}${media.length > 1 ? ' multi' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>`}
+          ${icons.length ? `<span class="proj-icons">${icons.map(k => `<span class="proj-icon ic-${k}" title="${TL_LABELS[k]}">${TL_ICONS[k]}</span>`).join('')}</span>` : ''}
           <div class="proj-body">
             <h4 class="proj-title">${it.title}</h4>
-            ${it.course ? `<span class="proj-meta">${it.term} \u00b7 ${it.course}</span>` : ''}
+            ${it.course ? `<span class="proj-meta">${/Present/i.test(it.term) ? `<span class="is-current">${it.term}</span>` : it.term} \u00b7 ${it.course}</span>` : ''}
             <p class="proj-desc">${it.desc}</p>
             ${hasLink
               ? `<a class="proj-link" href="${it.link}" target="_blank" rel="noopener">${it.linkLabel || 'View project \u2192'}</a>`
@@ -2164,6 +2240,8 @@
 
   { const g = document.getElementById('proj-grad'), u = document.getElementById('proj-ug');
     if (g) renderProjectTimeline(g, gradProjectsTL);
+    const tl = document.getElementById('proj-teach');
+    if (tl) renderProjectTimeline(tl, teachingTL, { textOnly: true, noun: 'role' });
     if (u) renderProjectTimeline(u, ugProjectsTL); }
 
   // Scroll nav buttons
