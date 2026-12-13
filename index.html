@@ -1130,7 +1130,7 @@
 
   /* ---------- Projects timeline (grouped by year) ---------- */
   .proj-head{ margin-bottom: clamp(1.1rem, 2.4vw, 1.6rem); }
-  .proj-head h2{ margin: 0; }
+  .proj-head h2{ margin: 0; font-size: clamp(2rem, 4.4vw, 2.8rem); letter-spacing: -.02em; }
   .proj-eyebrow{
     font-family: 'IBM Plex Mono', monospace;
     font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
@@ -1444,9 +1444,7 @@
   <section id="projects" data-only="kent" data-page="projects">
     <div class="wrap">
       <div class="proj-head reveal">
-        <p class="proj-eyebrow">01 / Selected work</p>
-        <h2>Projects</h2>
-        <p class="proj-intro">A timeline of course projects I've built, from undergraduate coursework at Georgia Tech to graduate coursework at Duke.</p>
+        <h2>Course Projects</h2>
       </div>
 
       <div class="proj-group reveal">
@@ -2027,15 +2025,15 @@
     { year: 2024, cat: 'software', term: 'Fall 2024', course: 'Synaptic Biology and Synthetic Technology',
       title: 'Shrinky Brainks: A Novel Approach to Connectomics',
       desc: 'Proposed a pipeline for mapping neural wiring: fluorescently stain neurons, anchor them in a polymer, clear away the surrounding tissue, and shrink the remaining “wires” for super-resolution imaging. Estimated a whole mouse brain at roughly 37% the data size of the FlyWire fly connectome.',
-      media: [], link: PDF + 'Shrinky-Brainks.pdf', linkLabel: 'Presentation PDF →' },
+      media: [IMG + 'shrinkybrainks.png'], link: PDF + 'Shrinky-Brainks.pdf', linkLabel: 'Presentation PDF →' },
     { year: 2024, cat: 'hybrid', term: 'Spring 2024', course: 'Engineering Technology in Biomedical Applications',
       title: 'Multimodal Analysis of Laser-Soft Tissue Interaction',
       desc: 'Used infrared thermography, high-speed imaging, and optical coherence tomography (OCT) together to measure how laser energy heats and spreads through soft tissue. Compared a 2% agarose phantom with porcine tissue across a range of laser pulse energies.',
-      media: [], link: PDF + 'LTI_final.pdf', linkLabel: 'Presentation PDF →' },
+      media: [IMG + 'LTI.png'], link: PDF + 'LTI_final.pdf', linkLabel: 'Presentation PDF →' },
     { year: 2023, cat: 'hardware', term: 'Spring 2023', course: 'Medical Robotics Projects',
       title: 'Towards the Design of Minimally Invasive Graspers for Real-time Tissue Identification via Bioimpedance',
       desc: 'Designed bioimpedance sensing into laparoscopic graspers so a surgeon can tell tissues apart in real time. Compared electrode configurations on tissue-mimicking gellan gum and agarose phantoms, and planned a machine-learning classifier trained on simulated impedance signals for ten tissue types.',
-      media: [], link: PDF + 'BITE_DraftPresentation.pdf', linkLabel: 'Presentation PDF →' },
+      media: [IMG + 'BITE.png'], link: PDF + 'BITE_DraftPresentation.pdf', linkLabel: 'Presentation PDF →' },
     { year: 2023, cat: 'software', term: 'Spring 2023', course: 'Data-Driven Dynamics',
       title: 'Data-Driven Forward and Inverse Kinematic Model for Concentric Tube Robots',
       desc: 'Trained feed-forward neural networks (PyTorch) on a 100,000-point dataset from a three-tube concentric tube robot to predict end-effector pose from joint values, and joint values from pose. Normalizing the inputs cut position error from about 0.2 mm to near zero, while inverse kinematics, especially joint rotations, proved much harder to learn.',
@@ -2043,16 +2041,16 @@
     { year: 2023, cat: 'software', term: 'Spring 2023', course: 'Model Predictive Control',
       title: 'Model Predictive Control of a Pendulum on a Cart',
       desc: 'Implemented a batch-method model predictive controller for an inverted pendulum on a spring-damper cart, and mapped the region of states from which it stays feasible (about 5% of the full space once constraints were applied). Tested robustness to sensor noise and model-parameter error, which hurt most when parameters were underestimated.',
-      media: [], link: PDF + 'MPC-Poster_final.pdf', linkLabel: 'Poster PDF →' },
+      media: [IMG + 'MPC_image.png'], link: PDF + 'MPC-Poster_final.pdf', linkLabel: 'Poster PDF →' },
     { year: 2022, cat: 'hybrid', term: 'Fall 2022', course: 'ME 555: Intro to Robotics',
       title: 'UR5e Motion Planning: Mixing Bead-Filled Cups',
       desc: 'Motion planning and code implementation on a UR5e robot to simulate mixing liquids: pick up two of three cups of colored beads, pour them into an empty fourth cup, and swirl it. Developed and tested in Gazebo and Rviz simulations before running on the physical robot.',
       media: [PDF + 'g1_video_simulation1.mp4', PDF + 'g1_1and2.mp4'],   // a nested [ ] would stack its items vertically
-      link: PDF + 'Final_Project_WriteUp.pdf', linkLabel: 'Final write-up PDF \u2192' },
+      link: PDF + 'Final_Project_WriteUp.pdf', linkLabel: 'Report PDF \u2192' },
     { year: 2022, cat: 'hardware', term: 'Fall 2022', course: 'Intro to Medical Robotics',
       title: 'Dynamic Patient Queue Through Real-time Physiological Data Collection',
       desc: 'Proposed the \u201cI.Q. Band,\u201d a wearable for ER waiting rooms that tracks pulse, oxygen saturation, and temperature while a learned scheduler re-orders the queue as patients\u2019 conditions change. Shaped by clinician interviews, with a CAD-designed band, a supervised-learning triage model, and a reinforcement-learning scheduler.',
-      media: [], link: PDF + 'Dynamic_Patient_Queue.pdf', linkLabel: 'Presentation PDF \u2192' }
+      media: [IMG + 'iq_band.png'], link: PDF + 'Dynamic_Patient_Queue.pdf', linkLabel: 'Presentation PDF \u2192' }
   ];
 
   // Undergraduate (Georgia Tech, Biomedical Engineering major / Robotics minor).
