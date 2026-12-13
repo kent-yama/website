@@ -1210,7 +1210,9 @@
     gap: .85rem; align-items: start; justify-items: start;
   }
   .proj-thumb.multi img, .proj-thumb.multi video{ max-height: min(340px, 60vh); }
+  .proj-stack video{ width: 100%; }
   .proj-thumb.multi video{ width: 100%; }
+  .proj-stack{ display: grid; gap: .85rem; justify-items: start; width: 100%; }
   .proj-thumb video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; z-index: 2; }
   .proj-thumb img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .proj-thumb-ph{
@@ -2025,12 +2027,11 @@
     { year: 2022, cat: 'hybrid', term: 'Fall 2022', course: 'ME 555: Intro to Robotics',
       title: 'UR5e Motion Planning: Mixing Bead-Filled Cups',
       desc: 'Motion planning and code implementation on a UR5e robot to simulate mixing liquids: pick up two of three cups of colored beads, pour them into an empty fourth cup, and swirl it. Developed and tested in Gazebo and Rviz simulations before running on the physical robot.',
-      media: [PDF + 'g1_video_simulation1.mp4', PDF + 'g1_1and2.mp4', IMG + 'g1_results.png'],
+      media: [PDF + 'g1_video_simulation1.mp4', [PDF + 'g1_1and2.mp4', IMG + 'g1_results.png']],   // a nested [ ] stacks its items vertically
       link: PDF + 'Final_Project_WriteUp.pdf', linkLabel: 'Final write-up PDF \u2192' }
   ];
 
   // Undergraduate (Georgia Tech, Biomedical Engineering major / Robotics minor).
-  // A PDF link is only set once the file exists in projects/ (otherwise the link would 404).
   const ugProjectsTL = [
     { year: 2021, cat: 'hardware', term: 'Spring 2021', course: 'Interdisciplinary Senior Design Capstone',
       title: 'Patient-Specific 3D-Printable Craniofacial Implants',
@@ -2043,19 +2044,19 @@
     { year: 2020, cat: 'hardware', term: 'Spring 2020', course: 'Biomedical Instrumentation',
       title: 'Drowsy Driving Detection at the Steering Wheel',
       desc: 'A closed-loop system to detect drivers falling asleep and prevent drowsy-driving accidents, using blood pressure and galvanic skin response.',
-      media: [IMG + 'drowsy-driving-detection.png'], link: null /* add PDF + 'drowsy-driving-detection.pdf' once uploaded */, linkLabel: 'Presentation PDF \u2192' },
+      media: [IMG + 'drowsy-driving-detection.png'], link: PDF + 'DrowsyDrivingPrevention_Slides.pdf', linkLabel: 'Presentation PDF \u2192' },
     { year: 2020, cat: 'software', term: 'Spring 2020', course: 'Machine Learning',
       title: 'Spotify Song Classifier (3 Algorithms)',
       desc: 'Tested three algorithms (random forest, support vector machine (SVM) with a nonlinear kernel, and a neural network) to find the best predictor of whether a user would like a song, based on previously liked songs.',
-      media: [], link: null /* add PDF + 'spotify-song-classifier.pdf' once uploaded */, linkLabel: 'Report PDF \u2192' },
+      media: [IMG + 'spotify-classifier.svg'], link: PDF + 'Spotify_report.pdf', linkLabel: 'Report PDF \u2192' },
     { year: 2019, cat: 'hybrid', term: 'Fall 2019', course: 'Quantitative Engineering Physiology Lab I',
       title: 'Impact of Colored LED Stimuli on Stress Responses',
       desc: 'Studied the effects of the colors red, green, and blue on emotion, measured with galvanic skin response (skin conductance from perspiration).',
-      media: [IMG + 'led-stress-response.png', IMG + 'led-stress-2.png'], link: null /* add PDF + 'led-stress-response.pdf' once uploaded */, linkLabel: 'Report PDF \u2192' },
+      media: [IMG + 'led-stress-response.png', IMG + 'led-stress-2.png'], link: PDF + 'colored_LED.pdf', linkLabel: 'Report PDF \u2192' },
     { year: 2019, cat: 'hardware', term: 'Spring 2019', course: 'Intro to Biomedical Engineering Design',
       title: 'Pill Pal \u2014 Assistive Device',
       desc: 'Designed, 3D-printed, and assembled a pill-swallowing assistive device for the elderly population with dysphagia. Obtained consent to test the device at a local retirement home and received valuable user feedback.',
-      media: [IMG + 'pill_pal.jpg'], link: null /* add PDF + 'pill-pal.pdf' once uploaded */, linkLabel: 'Presentation PDF \u2192' },
+      media: [IMG + 'pill_pal.jpg'], link: PDF + 'PillPals%20P3%20Final%20PresentationV3.pdf', linkLabel: 'Presentation PDF \u2192' },
     { year: 2018, cat: 'hybrid', term: 'Spring 2018', course: 'Problems in Biomedical Engineering',
       title: 'Febrile Seizure Detection Sleeve',
       desc: 'Designed and developed a wearable sleeve with sensors to detect irregular heart rates and temperature spikes, to predict the onset of infant febrile seizures.',
@@ -2086,10 +2087,11 @@
         const [c1, c2] = CAT_COLORS[it.cat] || CAT_COLORS.hybrid;
         const media = it.media || [];
         const isVideo = src => /\.(mp4|webm|mov|m4v)$/i.test(src);
+        const one = src => isVideo(src)
+          ? `<video src="${src}" controls muted playsinline preload="metadata"></video>`
+          : `<img src="${src}" alt="" loading="lazy">`;
         const thumb = media.length
-          ? media.map(src => isVideo(src)
-              ? `<video src="${src}" controls muted playsinline preload="metadata"></video>`
-              : `<img src="${src}" alt="" loading="lazy">`).join('')
+          ? media.map(m => Array.isArray(m) ? `<div class="proj-stack">${m.map(one).join('')}</div>` : one(m)).join('')
           : `<span class="proj-thumb-ph">Photo / video</span>`;
         card.innerHTML = `
           <div class="proj-thumb${media.length ? ' has-media' : ''}${media.length > 1 ? ' multi' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>
