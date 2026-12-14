@@ -1200,8 +1200,8 @@
     gap: .85rem; align-items: start; justify-items: start;
   }
   .proj-thumb.multi img, .proj-thumb.multi video{ max-height: min(340px, 60vh); }
-  .proj-fig{ margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; max-width: 100%; }
-  .proj-fig figcaption{ font-family: 'IBM Plex Mono', monospace; font-size: .74rem; letter-spacing: .02em; color: var(--muted); padding-left: .2rem; }
+  .proj-fig{ margin: 0; display: flex; flex-direction: column; align-items: center; gap: .55rem; max-width: 100%; }
+  .proj-fig figcaption{ font-family: 'IBM Plex Mono', monospace; font-size: .74rem; letter-spacing: .02em; color: var(--muted); text-align: center; line-height: 1.5; }
   .proj-stack video{ width: 100%; }
   .proj-thumb.multi video{ width: 100%; }
   .proj-stack{ display: grid; gap: .85rem; justify-items: start; width: 100%; }
@@ -1368,6 +1368,11 @@
     background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.45);
   }
   .rp-title{ margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.04; letter-spacing: -.02em; text-shadow: 0 2px 18px rgba(0,0,0,.18); }
+  .rp-note{ width: 38%; min-width: 15rem; text-shadow: 0 1px 10px rgba(0,0,0,.2); }
+  .rp-note[hidden]{ display: none; }
+  .rp-note-lead{ display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: .88rem; letter-spacing: .04em; margin-bottom: .3rem; }
+  .rp-note-text{ white-space: pre-line; margin: 0; font-size: 1rem; line-height: 1.5; color: rgba(255,255,255,.96); }
+  @media (max-width: 640px){ .rp-note{ width: 100%; } }
   .rp-overview{ margin: 0; max-width: 46ch; font-size: 1.02rem; line-height: 1.55; color: rgba(255,255,255,.95); text-shadow: 0 1px 10px rgba(0,0,0,.18); }
   .rp-more{ display: flex; flex-wrap: wrap; gap: .6rem; margin-top: clamp(1.8rem, 4vw, 2.6rem); }
   .rp-pill{
@@ -1636,6 +1641,7 @@
         <img class="rp-photo" alt="" draggable="false" hidden>
         <span class="rp-num"></span>
         <h1 class="rp-title"></h1>
+        <div class="rp-note" hidden><strong class="rp-note-lead"></strong><p class="rp-note-text"></p></div>
       </div>
       <div class="proj-group">
         <div class="proj-timeline" id="rp-list"></div>
@@ -2085,6 +2091,9 @@
       if (photo && photo.src){ img.src = photo.src; img.hidden = false; } else { img.hidden = true; }
       host.querySelector('.rp-num').textContent = t.num + ' / Research';
       host.querySelector('.rp-title').textContent = t.title;
+      const note = host.querySelector('.rp-note');
+      note.hidden = !t.note;
+      if (t.note){ note.querySelector('.rp-note-lead').textContent = t.note.lead; note.querySelector('.rp-note-text').textContent = t.note.text; }
       renderProjectTimeline(host.querySelector('#rp-list'), t.items, { textOnly: true, noCount: true, thumbsIfMedia: true });
       const more = host.querySelector('#rpMore');
       more.innerHTML = '';
@@ -2217,7 +2226,7 @@
       meta: 'IEEE Trans. on Robotics · 2021',
       title: 'Modeling and Control of a 2-DoF Meso-Scale Continuum Robotic Tool for Pediatric Neurosurgery',
       sub: 'Y. Chitalia, S. Jeong, K. K. Yamamoto, J. J. Chern, J. P. Desai',
-      desc: 'Introduces the design and control of a meso-scale, two-degree-of-freedom continuum robotic tool for pediatric neuroendoscopy, using tendon-driven bending flexure joints to minimize coupling between joints.',
+      desc: 'Introduces the design and control of a meso-scale, two-degree-of-freedom continuum robotic tool for pediatric neuroendoscopy, using tendon-driven bending flexure joints.',
       link: 'https://doi.org/10.1109/TRO.2020.3031270',
       linkLabel: 'View paper →'
     }
@@ -2507,7 +2516,8 @@
           desc: 'A brain-mimicking phantom designed for testing photoablation and visualization methods used in laser-based neurosurgical tools.',
           link: 'https://doi.org/10.1109/ISMR57123.2023.10130243', linkLabel: 'View paper →' }
       ] },
-    { slug: 'undergraduate-research', num: '04', title: 'Undergraduate Research', colors: ['rgba(136,86,224,.95)', 'rgba(168,96,208,.90)'],
+    { slug: 'undergraduate-research', num: '04', title: 'Undergraduate Research',
+      note: { lead: 'Georgia Tech RoboMed Lab, 2018 - 2023', text: 'My introduction to Continuum Robots, Tendon-Actuated Tool Design,\nand Phantom Modeling' }, colors: ['rgba(136,86,224,.95)', 'rgba(168,96,208,.90)'],
       overview: 'Research from my time at Georgia Tech: first in the Bio-Interfaced Translational Nanoengineering Group (Yeo Lab, 2017–2018) on wearable biosensors, then in the Medical Robotics and Automation (RoboMed) Lab (2018–2022) on meso-scale continuum robots for pediatric neurosurgery and brachytherapy needle steering.',
       extra: { label: 'Undergraduate course projects →', href: '#/projects' },
       items: [
@@ -2526,13 +2536,13 @@
           link: 'https://hamlynsymposium.org/wp-content/uploads/2022/08/HSMR22-Proceedings-FINAL.pdf', linkLabel: 'View paper →' },
         { year: 2021, meta: 'IEEE Trans. on Robotics · 2021', sub: 'Y. Chitalia, S. Jeong, K. K. Yamamoto, J. J. Chern, J. P. Desai',
           title: 'Modeling and Control of a 2-DoF Meso-Scale Continuum Robotic Tool for Pediatric Neurosurgery',
-          desc: 'Introduces the design and control of a meso-scale, two-degree-of-freedom continuum robotic tool for pediatric neuroendoscopy, using tendon-driven bending flexure joints to minimize coupling between joints.',
+          desc: 'Introduces the design and control of a meso-scale, two-degree-of-freedom continuum robotic tool for pediatric neuroendoscopy, using tendon-driven bending flexure joints.',
           media: ['research/undergrad/2dof.jpg'],
           link: 'https://doi.org/10.1109/TRO.2020.3031270', linkLabel: 'View paper →' },
         { year: 2019, meta: 'Biomedical Engineering Society (BMES) Annual Meeting · 2019', sub: 'K. K. Yamamoto, Y. Chitalia, J. J. Chern, J. P. Desai',
           title: 'Designing a Brain Phantom Model and Surgical Simulation System for Testing Surgical Robots',
           desc: 'A hydrogel brain phantom built from patient CT scans: the scans become a 3D volume, brain, skull and ventricle molds are resin 3D printed, and the molds are cast into a phantom model for testing surgical robots.',
-          media: ['research/undergrad/hydrogel2.png', { src: 'research/undergrad/hydrogel.jpg', caption: 'BMES 2019, Philadelphia, PA' }] }
+          media: ['research/undergrad/hydrogel2.png', { src: 'research/undergrad/hydrogel.jpg', caption: 'BMES 2019, Philadelphia, PA<br>(My first research conference 😱)' }] }
       ] }
   ];
 
