@@ -1024,16 +1024,6 @@
     font: inherit;
     overflow: hidden;
   }
-  .cf-card::before{
-    content: '';
-    position: absolute;
-    width: 240px; height: 240px;
-    right: -70px; bottom: -80px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,.10) 55%, transparent 72%);
-    pointer-events: none;
-    z-index: 1;
-  }
   .cf-card::after{
     content: '';
     position: absolute;
@@ -1614,10 +1604,8 @@
         <img class="rp-photo" alt="" draggable="false" hidden>
         <span class="rp-num"></span>
         <h1 class="rp-title"></h1>
-        <p class="rp-overview"></p>
       </div>
       <div class="proj-group">
-        <div class="subsection-head"><h3>Publications &amp; highlights</h3></div>
         <div class="proj-timeline" id="rp-list"></div>
       </div>
       <nav class="rp-more" id="rpMore" aria-label="More research areas"></nav>
@@ -2065,8 +2053,7 @@
       if (photo && photo.src){ img.src = photo.src; img.hidden = false; } else { img.hidden = true; }
       host.querySelector('.rp-num').textContent = t.num + ' / Research';
       host.querySelector('.rp-title').textContent = t.title;
-      host.querySelector('.rp-overview').textContent = t.overview;
-      renderProjectTimeline(host.querySelector('#rp-list'), t.items, { textOnly: true, noun: 'item' });
+      renderProjectTimeline(host.querySelector('#rp-list'), t.items, { textOnly: true, noCount: true, thumbsIfMedia: true });
       const more = host.querySelector('#rpMore');
       more.innerHTML = '';
       researchTopics.forEach((o, i) => {
@@ -2127,7 +2114,7 @@
       title: 'Tendon-Actuated Galvanometer Robot (TAGR) Towards Minimally Invasive Hybrid Surgical Laser Steering',
       sub: 'Yamamoto, Moradkhani, Zachem, Codd & Chitalia',
       desc: 'Combines fiber and free-beam laser steering in one tool \u2014 a continuum robot body paired with a two-tendon galvanometer end-effector for precise laser-point control.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:4DMP91E08xMC',
+      link: 'https://doi.org/10.1109/LRA.2026.3666687',
       linkLabel: 'View paper →'
     },
     {
@@ -2135,7 +2122,7 @@
       title: 'The OncoReach Stylet for Brachytherapy: Design Evaluation and Pilot Study',
       sub: 'Kheradmand, Yamamoto, Webster, Sowards, Hatheway, Jackson et al.',
       desc: 'Design evaluation and pilot study of a tendon-driven steerable stylet for brachytherapy, building on earlier steerable-needle work.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:aqlVkmm33-oC',
+      link: 'https://www.worldscientific.com/doi/abs/10.1142/S2424905X2650011X',
       linkLabel: 'View paper →'
     },
     {
@@ -2143,7 +2130,7 @@
       title: 'Tendon-Actuated Concentric Tube Endonasal Robot (TACTER)',
       sub: 'Yamamoto, Zachem, Kheradmand, Zheng, Abdelgadir, Bailey, Pieter, Codd & Chitalia',
       desc: 'A tendon-actuated concentric tube robot for endonasal surgical approaches, developed as part of my Ph.D. research.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:M3ejUd6NZC8C',
+      link: 'https://doi.org/10.1142/S2424905X25500023',
       linkLabel: 'View paper →'
     },
     {
@@ -2151,15 +2138,15 @@
       title: 'Novel Steerable Surgical Robotic Tool for Endoscopic Approaches: A Cadaveric Study',
       sub: 'Congress of Neurological Surgeons',
       desc: 'A cadaveric validation study of a steerable robotic tool designed for endoscopic neurosurgical approaches.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:mVmsd5A6BfQC',
-      linkLabel: 'View paper →'
+      link: null,
+      linkLabel: 'Link coming soon'
     },
     {
       meta: 'ISMR 2024 · Best Student Paper, 2nd Place',
       title: 'Towards the Development of a Tendon-Actuated Galvanometer for Endoscopic Surgical Laser Scanning',
       sub: 'Yamamoto, Zachem, Moradkhani, Chitalia & Codd',
       desc: 'Presents a small-scale tendon-actuated galvanometer end-effector that steers a surgical laser beam, with kinematic modeling and validation of its rotation accuracy.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:roLk4NBRz8UC',
+      link: 'https://doi.org/10.1109/ISMR63436.2024.10585664',
       linkLabel: 'View paper →'
     },
     {
@@ -2167,7 +2154,7 @@
       title: 'Preclinical Evaluation of a Novel Steerable Robotic Neuroendoscope Tool',
       sub: 'Yamamoto, Brumfiel, Qi, Chern & Desai',
       desc: 'Compares a steerable robotic neuroendoscope against a standard rigid tool in a 17-participant phantom-model study, finding a large reduction in tool movement volume.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:YsMSGLbcyi4C',
+      link: 'https://doi.org/10.1227/ons.0000000000000976',
       linkLabel: 'View paper →'
     },
     {
@@ -2175,7 +2162,7 @@
       title: 'Incident Angle Study for Designing an Endoscopic Tool for Intraoperative Brain Tumor Detection',
       sub: 'Yamamoto, Zachem, Ross & Codd',
       desc: 'Studies how the angle of incidence affects fluorescence spectra collected by TumorID, a laser-induced fluorescence device for intraoperative tumor detection.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:Y0pCki6q_DkC',
+      link: 'https://arxiv.org/abs/2311.04323',
       linkLabel: 'View paper →'
     },
     {
@@ -2183,7 +2170,7 @@
       title: 'Towards Steering a High-Dose Rate Brachytherapy Needle with a Robotic Steerable Stylet',
       sub: 'Deaton, Brumfiel, Sheft, Yamamoto, Elliott, Patel & Desai',
       desc: 'Proposes an adaptive control system for a tendon-driven continuum stylet that steers inside a commercial brachytherapy needle, accounting for hysteresis in the nitinol joint material.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:zYLM7Y9cAGgC',
+      link: 'https://doi.org/10.1109/TMRB.2023.3237861',
       linkLabel: 'View paper →'
     },
     {
@@ -2191,7 +2178,7 @@
       title: 'Design of a Meso-Scale Grasper for Robotic Pediatric Neuroendoscope Tool',
       sub: 'Brumfiel, Yamamoto, Rashid, Shigematsu, Chapman, Melkote, Chern & Desai',
       desc: 'Describes a micromachined, spring-loaded grasper under 2 mm in diameter, designed to fit inside a continuum robotic neuroendoscope for pediatric procedures.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:9yKSN-GCB0IC',
+      link: 'https://hamlynsymposium.org/wp-content/uploads/2022/08/HSMR22-Proceedings-FINAL.pdf',
       linkLabel: 'View paper →'
     },
     {
@@ -2199,7 +2186,7 @@
       title: 'Modeling and Control of a 2-DoF Meso-Scale Continuum Robotic Tool for Pediatric Neurosurgery',
       sub: 'Chitalia, Jeong, Yamamoto, Chern & Desai',
       desc: 'Introduces the design and control of a meso-scale, two-degree-of-freedom continuum robotic tool for pediatric neuroendoscopy, using tendon-driven bending flexure joints to minimize coupling between joints.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:d1gkVwhDpl0C',
+      link: 'https://doi.org/10.1109/TRO.2020.3031270',
       linkLabel: 'View paper →'
     }
   ];
@@ -2218,7 +2205,7 @@
       title: 'Insufflatable Modular Abdominal Simulation Environment (MASE) for Surgical Training Simulation',
       sub: 'Oladokun, Yamamoto, Chen, Triplett, Barter, Reid, Zachem, Mann, Jackson & Zani',
       desc: 'Introduces a modular, insufflatable abdominal simulator that supports standard insufflation parameters for laparoscopic and robotic surgery training.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:9ZlFYXVOiuMC',
+      link: 'https://journals.sagepub.com/doi/full/10.1177/15533506261451391',
       linkLabel: 'View paper →'
     },
     {
@@ -2234,7 +2221,7 @@
       title: 'Brain-Mimicking Phantom for Photoablation and Visualization',
       sub: 'Prakash, Yamamoto, Oca, Ross & Codd',
       desc: 'A brain-mimicking phantom designed for testing photoablation and visualization methods used in laser-based neurosurgical tools.',
-      link: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:Tyk-4Ss8FVUC',
+      link: 'https://doi.org/10.1109/ISMR57123.2023.10130243',
       linkLabel: 'View paper →'
     }
   ];
@@ -2379,13 +2366,14 @@
       const list = byYear[y];
       const row = document.createElement('div');
       row.className = 'proj-year-row';
-      row.innerHTML = `<div class="proj-year"><span class="proj-year-num">${y}</span><span class="proj-year-count">${list.length} ${noun}${list.length === 1 ? '' : 's'}</span></div>`;
+      row.innerHTML = `<div class="proj-year"><span class="proj-year-num">${y}</span>${opts.noCount ? '' : `<span class="proj-year-count">${list.length} ${noun}${list.length === 1 ? '' : 's'}</span>`}</div>`;
       const wrap = document.createElement('div');
       wrap.className = 'proj-list';
       list.forEach(it => {
         const hasLink = !!it.link;
         const card = document.createElement('div');
-        card.className = 'proj-card' + (opts.textOnly ? ' no-thumb' : '');
+        const noThumb = opts.textOnly && !(opts.thumbsIfMedia && it.media && it.media.length);
+        card.className = 'proj-card' + (noThumb ? ' no-thumb' : '');
         const icons = [].concat(it.icon || []).filter(k => TL_ICONS[k]);
         if (icons.length) { card.classList.add('has-icon'); card.style.setProperty('--n', icons.length); }
         const [c1, c2] = CAT_COLORS[it.cat] || CAT_COLORS.hybrid;
@@ -2398,7 +2386,7 @@
           ? media.map(m => Array.isArray(m) ? `<div class="proj-stack">${m.map(one).join('')}</div>` : one(m)).join('')
           : `<span class="proj-thumb-ph">Photo / video</span>`;
         card.innerHTML = `
-          ${opts.textOnly ? '' : `<div class="proj-thumb${media.length ? ' has-media' : ''}${media.length > 1 ? ' multi' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>`}
+          ${noThumb ? '' : `<div class="proj-thumb${media.length ? ' has-media' : ''}${media.length > 1 ? ' multi' : ''}" style="--ph-a:${c1};--ph-b:${c2}">${thumb}</div>`}
           ${icons.length ? `<span class="proj-icons">${icons.map(k => `<span class="proj-icon ic-${k}" title="${TL_LABELS[k]}">${TL_ICONS[k]}</span>`).join('')}</span>` : ''}
           <div class="proj-body">
             <h4 class="proj-title">${it.title}</h4>
@@ -2419,7 +2407,6 @@
 
   // ---------- Research sub-pages (opened from the Research carousel and the nav dropdown) ----------
   // Each topic: overview + items (year, meta = venue line, sub = authors, title, desc, link). Edit freely.
-  const SCH = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TvPxzUcAAAAJ&citation_for_view=TvPxzUcAAAAJ:';
   const researchTopics = [
     { slug: 'laser-steering', num: '01', title: 'Surgical Laser Steering', colors: ['rgba(30,170,116,.95)', 'rgba(18,128,104,.90)'],
       overview: 'Steering surgical lasers through small, minimally invasive corridors. This work pairs continuum robots with tendon-actuated galvanometers that scan a free laser beam at the tool tip, and uses laser-induced fluorescence to tell tumor from healthy tissue, with brain-mimicking phantoms for testing.',
@@ -2427,19 +2414,19 @@
         { year: 2026, meta: 'IEEE Robotics and Automation Letters · 2026', sub: 'Yamamoto, Moradkhani, Zachem, Codd & Chitalia',
           title: 'Tendon-Actuated Galvanometer Robot (TAGR) Towards Minimally Invasive Hybrid Surgical Laser Steering',
           desc: 'Combines fiber and free-beam laser steering in one tool — a continuum robot body paired with a two-tendon galvanometer end-effector for precise laser-point control.',
-          link: SCH + '4DMP91E08xMC', linkLabel: 'View paper →' },
+          link: 'https://doi.org/10.1109/LRA.2026.3666687', linkLabel: 'View paper →' },
         { year: 2024, meta: 'ISMR 2024 · Best Student Paper, 2nd Place', sub: 'Yamamoto, Zachem, Moradkhani, Chitalia & Codd',
           title: 'Towards the Development of a Tendon-Actuated Galvanometer for Endoscopic Surgical Laser Scanning',
           desc: 'Presents a small-scale tendon-actuated galvanometer end-effector that steers a surgical laser beam, with kinematic modeling and validation of its rotation accuracy.',
-          link: SCH + 'roLk4NBRz8UC', linkLabel: 'View paper →' },
+          link: 'https://doi.org/10.1109/ISMR63436.2024.10585664', linkLabel: 'View paper →' },
         { year: 2023, meta: 'ISMR 2023', sub: 'Prakash, Yamamoto, Oca, Ross & Codd',
           title: 'Brain-Mimicking Phantom for Photoablation and Visualization',
           desc: 'A brain-mimicking phantom designed for testing photoablation and visualization methods used in laser-based neurosurgical tools.',
-          link: SCH + 'Tyk-4Ss8FVUC', linkLabel: 'View paper →' },
+          link: 'https://doi.org/10.1109/ISMR57123.2023.10130243', linkLabel: 'View paper →' },
         { year: 2023, meta: 'arXiv · 2023 · Presented at the Hamlyn Symposium on Medical Robotics (HSMR)', sub: 'Yamamoto, Zachem, Ross & Codd',
           title: 'Incident Angle Study for Designing an Endoscopic Tool for Intraoperative Brain Tumor Detection',
           desc: 'Studies how the angle of incidence affects fluorescence spectra collected by TumorID, a laser-induced fluorescence device for intraoperative tumor detection.',
-          link: SCH + 'Y0pCki6q_DkC', linkLabel: 'View paper →' }
+          link: 'https://arxiv.org/abs/2311.04323', linkLabel: 'View paper →' }
       ] },
     { slug: 'hybrid-continuum-robots', num: '02', title: 'Hybrid Continuum Robots', colors: ['rgba(18,160,166,.95)', 'rgba(36,112,196,.90)'],
       overview: 'Continuum robots that combine concentric tubes, tendons, and steerable end-effectors to reach deep anatomy through small openings such as the endonasal corridor. Projects range from the tendon-actuated concentric tube endonasal robot (TACTER) to steerable stylets for brachytherapy.',
@@ -2451,15 +2438,14 @@
         { year: 2026, meta: 'IEEE Robotics and Automation Letters · 2026', sub: 'Yamamoto, Moradkhani, Zachem, Codd & Chitalia',
           title: 'Tendon-Actuated Galvanometer Robot (TAGR) Towards Minimally Invasive Hybrid Surgical Laser Steering',
           desc: 'Combines fiber and free-beam laser steering in one tool — a continuum robot body paired with a two-tendon galvanometer end-effector for precise laser-point control.',
-          link: SCH + '4DMP91E08xMC', linkLabel: 'View paper →' },
+          link: 'https://doi.org/10.1109/LRA.2026.3666687', linkLabel: 'View paper →' },
         { year: 2025, meta: 'JMRR · Dec 2025', sub: 'Yamamoto, Zachem, Kheradmand, Zheng, Abdelgadir, Bailey, Pieter, Codd & Chitalia',
           title: 'Tendon-Actuated Concentric Tube Endonasal Robot (TACTER)',
           desc: 'A tendon-actuated concentric tube robot for endonasal surgical approaches, developed as part of Kent’s Ph.D. research.',
-          link: SCH + 'M3ejUd6NZC8C', linkLabel: 'View paper →' },
+          link: 'https://doi.org/10.1142/S2424905X25500023', linkLabel: 'View paper →' },
         { year: 2025, meta: 'CNS 2025 · Abstract #438', sub: 'Congress of Neurological Surgeons',
           title: 'Novel Steerable Surgical Robotic Tool for Endoscopic Approaches: A Cadaveric Study',
-          desc: 'A cadaveric validation study of a steerable robotic tool designed for endoscopic neurosurgical approaches.',
-          link: SCH + 'mVmsd5A6BfQC', linkLabel: 'View paper →' }
+          desc: 'A cadaveric validation study of a steerable robotic tool designed for endoscopic neurosurgical approaches.' }
       ] },
     { slug: 'medical-simulators', num: '03', title: 'Medical Simulators', colors: ['rgba(70,108,226,.95)', 'rgba(104,84,214,.90)'],
       overview: 'High-fidelity, low-cost simulators for surgical training, built with patient-specific 3D printing and silicone molding at Duke’s Surgical Education and Activities Lab (SEAL). Projects include insufflatable abdominal environments, vasculature models for suture training, and procedure-specific trainers.',
@@ -2483,7 +2469,7 @@
         { year: 2023, meta: 'ISMR 2023', sub: 'Prakash, Yamamoto, Oca, Ross & Codd',
           title: 'Brain-Mimicking Phantom for Photoablation and Visualization',
           desc: 'A brain-mimicking phantom designed for testing photoablation and visualization methods used in laser-based neurosurgical tools.',
-          link: SCH + 'Tyk-4Ss8FVUC', linkLabel: 'View paper →' }
+          link: 'https://doi.org/10.1109/ISMR57123.2023.10130243', linkLabel: 'View paper →' }
       ] },
     { slug: 'undergraduate-research', num: '04', title: 'Undergraduate Research', colors: ['rgba(136,86,224,.95)', 'rgba(168,96,208,.90)'],
       overview: 'Research from my time at Georgia Tech: first in the Bio-Interfaced Translational Nanoengineering Group (Yeo Lab, 2017–2018) on wearable biosensors, then in the Medical Robotics and Automation (RoboMed) Lab (2018–2022) on meso-scale continuum robots for pediatric neurosurgery and brachytherapy needle steering.',
@@ -2492,19 +2478,25 @@
         { year: 2024, meta: 'Operative Neurosurgery · 2024', sub: 'Yamamoto, Brumfiel, Qi, Chern & Desai',
           title: 'Preclinical Evaluation of a Novel Steerable Robotic Neuroendoscope Tool',
           desc: 'Compares a steerable robotic neuroendoscope against a standard rigid tool in a 17-participant phantom-model study, finding a large reduction in tool movement volume.',
-          link: SCH + 'YsMSGLbcyi4C', linkLabel: 'View paper →' },
+          link: 'https://doi.org/10.1227/ons.0000000000000976', linkLabel: 'View paper →' },
         { year: 2023, meta: 'IEEE Trans. Medical Robotics & Bionics · 2023', sub: 'Deaton, Brumfiel, Sheft, Yamamoto, Elliott, Patel & Desai',
           title: 'Towards Steering a High-Dose Rate Brachytherapy Needle with a Robotic Steerable Stylet',
           desc: 'Proposes an adaptive control system for a tendon-driven continuum stylet that steers inside a commercial brachytherapy needle, accounting for hysteresis in the nitinol joint material.',
-          link: SCH + 'zYLM7Y9cAGgC', linkLabel: 'View paper →' },
+          link: 'https://doi.org/10.1109/TMRB.2023.3237861', linkLabel: 'View paper →' },
         { year: 2022, meta: 'Hamlyn Symposium on Medical Robotics · 2022', sub: 'Brumfiel, Yamamoto, Rashid, Shigematsu, Chapman, Melkote, Chern & Desai',
           title: 'Design of a Meso-Scale Grasper for Robotic Pediatric Neuroendoscope Tool',
           desc: 'Describes a micromachined, spring-loaded grasper under 2 mm in diameter, designed to fit inside a continuum robotic neuroendoscope for pediatric procedures.',
-          link: SCH + '9yKSN-GCB0IC', linkLabel: 'View paper →' },
+          media: ['research/undergrad/graspers.png'],
+          link: 'https://hamlynsymposium.org/wp-content/uploads/2022/08/HSMR22-Proceedings-FINAL.pdf', linkLabel: 'View paper →' },
         { year: 2021, meta: 'IEEE Trans. on Robotics · 2021', sub: 'Chitalia, Jeong, Yamamoto, Chern & Desai',
           title: 'Modeling and Control of a 2-DoF Meso-Scale Continuum Robotic Tool for Pediatric Neurosurgery',
           desc: 'Introduces the design and control of a meso-scale, two-degree-of-freedom continuum robotic tool for pediatric neuroendoscopy, using tendon-driven bending flexure joints to minimize coupling between joints.',
-          link: SCH + 'd1gkVwhDpl0C', linkLabel: 'View paper →' }
+          media: ['research/undergrad/2dof.jpg'],
+          link: 'https://doi.org/10.1109/TRO.2020.3031270', linkLabel: 'View paper →' },
+        { year: 2019, meta: 'Biomedical Engineering Society (BMES) Annual Meeting · 2019', sub: 'Yamamoto, Chitalia, Chern & Desai',
+          title: 'Designing a Brain Phantom Model and Surgical Simulation System for Testing Surgical Robots',
+          desc: 'A hydrogel brain phantom built from patient CT scans: the scans become a 3D volume, brain, skull and ventricle molds are resin 3D printed, and the molds are cast into a phantom model for testing surgical robots.',
+          media: ['research/undergrad/hydrogel2.png', 'research/undergrad/hydrogel.jpg'] }
       ] }
   ];
 
