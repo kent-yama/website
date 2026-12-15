@@ -2,3 +2,9 @@
 *.mov
 *.HEIC
 *.heic
+
+# Full-size originals (too large for GitHub; the *_web.mp4 copies are what the site uses)
+research/medical education/ACS_ModelComp_video_v1.mp4
+research/medical education/ACS2027_PVAL.mp4
+research/medical education/ACS2027_SacrocolpopexyTrainer.mp4
+research/medical education/MASE_surgIno.mp4

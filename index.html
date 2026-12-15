@@ -1370,6 +1370,7 @@
   .rp-title{ margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.04; letter-spacing: -.02em; text-shadow: 0 2px 18px rgba(0,0,0,.18); }
   .rp-note{ width: 38%; min-width: 15rem; text-shadow: 0 1px 10px rgba(0,0,0,.2); }
   .rp-note[hidden]{ display: none; }
+  .rp-note-lead[hidden]{ display: none; }
   .rp-note-lead{ display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: .88rem; letter-spacing: .04em; margin-bottom: .3rem; }
   .rp-note-text{ white-space: pre-line; margin: 0; font-size: 1rem; line-height: 1.5; color: rgba(255,255,255,.96); }
   @media (max-width: 640px){ .rp-note{ width: 100%; } }
@@ -2216,7 +2217,7 @@
       host.querySelector('.rp-title').textContent = t.title;
       const note = host.querySelector('.rp-note');
       note.hidden = !t.note;
-      if (t.note){ note.querySelector('.rp-note-lead').textContent = t.note.lead; note.querySelector('.rp-note-text').textContent = t.note.text; }
+      if (t.note){ const ld = note.querySelector('.rp-note-lead'); ld.textContent = t.note.lead || ''; ld.hidden = !t.note.lead; note.querySelector('.rp-note-text').textContent = t.note.text; }
       renderProjectTimeline(host.querySelector('#rp-list'), t.items, { textOnly: true, noCount: true, thumbsIfMedia: true });
       renderBodyMap(host, t);
       const pg = host.querySelector('#rp-list').closest('.proj-group'); if (pg) pg.style.display = (t.items && t.items.length && !t.bodyMap) ? '' : 'none';
@@ -2353,7 +2354,7 @@
     {
       meta: 'Under Review',
       title: '3DVasc: Customizable and Low-Cost 3D-Printed Vasculature Model for Resident Suture Training',
-      sub: '',
+      sub: 'K. K. Yamamoto, K. Gao, S. Barter, S. Thornton Jr., C. Reid, B. Gilmore, S. Zani Jr., K. L. Jackson',
       desc: '',
       link: null,
       linkLabel: 'Link coming soon'
@@ -2583,7 +2584,9 @@
     if (!box) return;
     if (!t.bodyMap){ box.hidden = true; return; }
     box.hidden = false;
-    box._items = t.items;
+    box._items = (t.items || []).map((it, i) => [it, i]).sort((a, b) =>
+      ((b[0].pin ? 1 : 0) - (a[0].pin ? 1 : 0)) || ((b[0].year || 0) - (a[0].year || 0)) || ((b[0].month || 0) - (a[0].month || 0)) || ((b[0].order || 0) - (a[0].order || 0)) || (a[1] - b[1])
+    ).map(x => x[0]);
     const svg = box.querySelector('.bm-svg'), detail = box.querySelector('.bm-detail'), chips = box.querySelector('.bm-chips'), panel = box.querySelector('.bm-panel');
     const itemsFor = id => (box._items || []).filter(it => (it.regions || []).indexOf(id) > -1);
     const isVid = src => /\.(mp4|webm|mov|m4v)$/i.test(src);
@@ -2703,44 +2706,54 @@
           desc: 'A cadaveric validation study of a steerable robotic tool designed for endoscopic neurosurgical approaches.' }
       ] },
     { slug: 'medical-education', alias: 'medical-simulators', num: '03', title: 'Medical Education', bodyMap: true, colors: ['rgba(70,108,226,.95)', 'rgba(104,84,214,.90)'],
+      note: { lead: '', text: 'Utilizing engineering concepts to improve both medical simulators and feedback for improved medical education' },
       overview: 'High-fidelity, low-cost simulators for surgical training, built with patient-specific 3D printing and silicone molding at Duke’s Surgical Education and Activities Lab (SEAL). Projects include insufflatable abdominal environments, vasculature models for suture training, and procedure-specific trainers.',
       items: [
-        { year: 2026, meta: 'Under Review',
+        { year: 2026, pin: true, meta: 'Under Review', sub: 'K. K. Yamamoto, K. Gao, S. Barter, S. Thornton Jr., C. Reid, B. Gilmore, S. Zani Jr., K. L. Jackson',
           regions: ['vasculature'],
           title: '3DVasc: Customizable and Low-Cost 3D-Printed Vasculature Model for Resident Suture Training' },
-        { year: 2026, meta: 'Surgical Innovation · 2026', sub: 'O. Oladokun, K. K. Yamamoto, D. Chen, L. Triplett, S. Barter, C. Reid, T. J. Zachem, B. P. Mann, K. L. Jackson, S. Zani',
+        { year: 2026, month: 5, meta: 'Surgical Innovation · 2026', sub: 'O. Oladokun, K. K. Yamamoto, D. Chen, L. Triplett, S. Barter, C. Reid, T. J. Zachem, B. P. Mann, K. L. Jackson, S. Zani',
           regions: ['abdomen'],
           title: 'Insufflatable Modular Abdominal Simulation Environment (MASE) for Surgical Training Simulation',
           desc: 'Introduces a modular, insufflatable abdominal simulator that supports standard insufflation parameters for laparoscopic and robotic surgery training.',
           media: ['research/medical%20education/MASE_surgIno_web.mp4'],
           link: 'https://journals.sagepub.com/doi/full/10.1177/15533506261451391', linkLabel: 'View Paper →' },
-        { year: 2026, meta: 'ACS Surgeons and Engineers 2026 · Podium Presentation', sub: 'K. K. Yamamoto, O. Oladokun, D. Chen, L. Triplett, K. Gao, M. Ramirez-Martinez, K. L. Jackson, S. Zani Jr.',
+        { year: 2026, month: 3, meta: 'ACS Surgeons and Engineers 2026 · Podium Presentation', sub: 'K. K. Yamamoto, O. Oladokun, D. Chen, L. Triplett, K. Gao, M. Ramirez-Martinez, K. L. Jackson, S. Zani Jr.',
           regions: ['abdomen'],
           title: 'Low-Cost, Patient-Derived, and Insufflatable Modular Abdominal Simulation Environment (MASE) for Surgical Training',
-          media: [{ src: 'research/medical%20education/ACS_MASE.jpg', caption: 'ACS Surgeons and Engineers 2026, Chicago IL' }] },
+          media: [{ src: 'research/medical%20education/ACS_MASE.jpg', caption: 'ACS Surgeons and Engineers 2026, Chicago IL' }, 'research/medical%20education/MASE_figure.jpg'] },
+        { year: 2025, meta: 'ACS DIY Model Competition \u00b7 1st Place, 2025',
+          regions: ['pelvis'],
+          title: 'Inguinal Hernia Simulation Model',
+          media: ['research/medical%20education/ACS_ModelComp_video_v1_web.mp4'] },
         { year: 2025, meta: 'ACS Surgeons and Engineers 2025', sub: 'D. Chari-Letts, K. K. Yamamoto*, O. Oladokun, W. Chen, L. Triplett, K. L. Jackson, S. Zani',
           regions: ['ribcage'],
-          title: 'Dynamic Patient-Specific ED Thoracotomy Model for Surgical Training' },
+          title: 'Dynamic Patient-Specific ED Thoracotomy Model for Surgical Training',
+          media: ['research/medical%20education/EDThoracotomy.jpg'] },
         { year: 2024, meta: 'ACS Surgical Simulation Summit 2024', sub: 'O. Oladokun*, K. K. Yamamoto, E. Kusa, P. J. Codd, S. Zani',
           regions: ['hpb'],
-          title: 'Development of a Patient-Specific Hydrogel Liver Phantom with Intrahepatic Vasculature Architecture' },
+          title: 'Development of a Patient-Specific Hydrogel Liver Phantom with Intrahepatic Vasculature Architecture',
+          media: ['research/medical%20education/HydrogelLiver.jpg'] },
         { year: 2027, meta: 'ACS Innovation Summit 2027', sub: 'S. Gao, K. K. Yamamoto, M. C. Soto, L. Alexis, K. Gao, A. Chen, S. Zani, K. L. Jackson',
           regions: ['hpb'],
-          title: 'Dissolvable Core-Assisted Molding (DCM) \u2013 Gallbladder Model Towards Fluid-Bearing Organ Simulators' },
+          title: 'Dissolvable Core-Assisted Molding (DCM) \u2013 Gallbladder Model Towards Fluid-Bearing Organ Simulators',
+          media: ['research/medical%20education/gallbladder.jpg'] },
         { year: 2026, meta: 'Journal of Medical Robotics Research · 2026', sub: 'P. Kheradmand, K. K. Yamamoto, E. Webster, K. Sowards, G. Hatheway, K. L. Jackson, S. Zani Jr., J. A. Raffi, D. N. Ayala-Peacock, S. R. Silva, J. D. Bertram, Y. Chitalia',
           regions: ['pelvis'],
           title: 'The OncoReach Stylet for Brachytherapy: Design Evaluation and Pilot Study',
           desc: 'Design evaluation and pilot study of a tendon-driven steerable stylet for brachytherapy, building on earlier steerable-needle work.',
           media: [{ src: 'research/medical%20education/OncoReach_Prezi.jpg', caption: 'International Symposium on Medical Robotics (ISMR) 2026, Knoxville, TN' }],
           link: 'https://www.worldscientific.com/doi/abs/10.1142/S2424905X2650011X', linkLabel: 'View Paper →' },
-        { year: 2026, meta: 'ACS DIY Model Competition · Finalist, 2026',
+        { year: 2026, order: 1, meta: 'ACS DIY Model Competition · Finalist, 2026',
           regions: ['pelvis'],
           title: 'Patient-Specific and Insufflatable Sacrocolpopexy Trainer',
-          desc: 'Named one of ten finalists for the 2026 American College of Surgeons (ACS) DIY Model Competition.' },
+          desc: 'Named one of ten finalists for the 2026 American College of Surgeons (ACS) DIY Model Competition.',
+          media: ['research/medical%20education/ACS2027_SacrocolpopexyTrainer_web.mp4'] },
         { year: 2026, meta: 'ACS DIY Model Competition · Finalist, 2026',
           regions: ['forearm'],
           title: 'Low-Cost, Ultrasound-Compatible, Peripheral Venous and Arterial Line (PVAL) Model',
-          desc: 'Named one of ten finalists for the 2026 American College of Surgeons (ACS) DIY Model Competition.' },
+          desc: 'Named one of ten finalists for the 2026 American College of Surgeons (ACS) DIY Model Competition.',
+          media: ['research/medical%20education/ACS2027_PVAL_web.mp4'] },
         { year: 2026, meta: 'Association for Surgical Education (ASE) 2026', sub: 'K. K. Yamamoto, K. Gao, S. Barter, S. Thornton Jr., C. Reid, B. Gilmore, S. Zani Jr., K. L. Jackson',
           regions: ['vasculature'],
           title: '3D Printable, Customizable, and Low-Cost Vascular Model for Resident Suture Training',
@@ -2757,14 +2770,17 @@
           media: ['research/undergrad/hydrogel2.png', 'research/undergrad/hydrogel.jpg'] }
       ],
       eduItems: [
-        { year: 2026, meta: 'Journal of Surgical Education', sub: 'K. Gao, S. Thornton, S. Barter, O. Oladokun, K. K. Yamamoto, L. Triplett, S. Peeler, K. L. Jackson',
-          title: 'Robotic March Madness: A Gamified Approach to Enhancing Resident Engagement in Robotic Surgical Simulation' },
-        { year: 2026, meta: 'Journal of Surgical Education', sub: 'D. Chen, S. W. Thornton, A. L. Soto, K. K. Yamamoto, C. Reid, K. Gao, S. Barter, K. L. Jackson',
-          title: 'Becoming a Two-Handed Surgeon: Comparing Non-Dominant Hand Strength and Dexterity Across Training Levels' },
+        { year: 2026, meta: 'Journal of Surgical Education \u00b7 2026', sub: 'K. Gao, S. Barter, O. Oladokun, S. W. Thornton, K. K. Yamamoto, L. Triplett, S. Peeler, D. Moris, M. LeCompte, K. L. Jackson',
+          title: 'Robotic March Madness: A Gamified Approach to Enhancing Resident Engagement in Robotic Surgical Simulation',
+          link: 'https://doi.org/10.1016/j.jsurg.2026.104155', linkLabel: 'View Paper \u2192' },
+        { year: 2026, meta: 'Under Review', sub: 'A. Chen, S. W. Thornton, A. L. Soto, K. K. Yamamoto, C. Reid, K. Gao, S. Barter, K. L. Jackson',
+          title: 'Becoming a Two-Handed Surgeon: Comparing Non-Dominant Hand Strength and Dexterity Across Training Levels',
+          link: 'https://doi.org/10.21203/rs.3.rs-11078414/v1', linkLabel: 'View Preprint \u2192' },
         { year: 2026, meta: 'ACS Surgeons and Engineers 2026', sub: 'C. Reid*, S. Glomski, Z. Moore, J. D. Bertram, K. K. Yamamoto, S. Oca, S. Barter, S. Zani Jr., K. L. Jackson',
           title: 'Automated Surgical Knot-Tying Skill Assessment Tool Using Computer Vision' },
         { year: 2025, meta: 'ISMR 2025', sub: 'C. R. Reid*, A. Haughey, S. Barter, K. K. Yamamoto, S. Thornton, K. L. Jackson, S. Zani, J. D. Bertram, B. P. Mann',
-          title: 'Dynamic Motion Metrics for Objective Evaluation of Laparoscopic Camera Navigation Skill' }
+          title: 'Dynamic Motion Metrics for Objective Evaluation of Laparoscopic Camera Navigation Skill',
+          link: 'https://doi.org/10.1109/ISMR69606.2026.11536555', linkLabel: 'View Paper \u2192' }
       ] },
     { slug: 'undergraduate-research', num: '04', title: 'Undergraduate Research',
       note: { lead: 'Georgia Tech RoboMed Lab, 2018 - 2023', text: 'My introduction to Continuum Robots, Tendon-Actuated Tool Design,\nand Phantom Modeling' }, colors: ['rgba(136,86,224,.95)', 'rgba(168,96,208,.90)'],
