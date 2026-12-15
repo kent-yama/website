@@ -1738,7 +1738,7 @@
     <path class="bm-shape" d="M102 318 Q114 304 132 307 Q144 310 150 318 Q156 310 168 307 Q186 304 198 318 Q206 336 190 352 Q182 366 168 372 Q158 376 150 366 Q142 376 132 372 Q118 366 110 352 Q94 336 102 318 Z"/>
     <g class="bm-deco"><ellipse cx="128" cy="357" rx="6.5" ry="4.6" transform="rotate(-18 128 357)"/><ellipse cx="172" cy="357" rx="6.5" ry="4.6" transform="rotate(18 172 357)"/><path d="M142 316 L150 348 L158 316"/><path d="M150 348 L150 364"/></g>
   </g>
-  <g class="bm-region" data-region="ribcage" tabindex="0" role="button" aria-label="Rib cage">
+  <g class="bm-region" data-region="ribcage" tabindex="0" role="button" aria-label="Thorax">
     <path class="bm-shape" d="M108 128 Q150 112 192 128 Q202 158 194 192 Q184 214 150 222 Q116 214 106 192 Q98 158 108 128 Z"/>
     <g class="bm-deco" clip-path="url(#bm-clip-rib)"><path d="M150 126 L150 208"/><path d="M150 138 Q124 133 98 154"/><path d="M150 138 Q176 133 202 154"/><path d="M150 152 Q124 147 98 168"/><path d="M150 152 Q176 147 202 168"/><path d="M150 166 Q124 161 98 182"/><path d="M150 166 Q176 161 202 182"/><path d="M150 180 Q124 175 98 196"/><path d="M150 180 Q176 175 202 196"/><path d="M150 194 Q124 189 98 210"/><path d="M150 194 Q176 189 202 210"/></g>
   </g>
@@ -2278,7 +2278,7 @@
     {
       meta: '2026 · Preprint',
       title: 'The OncoReach Stylet for Brachytherapy: Design Evaluation and Pilot Study',
-      sub: 'P. Kheradmand, K. K. Yamamoto, E. Webster, K. Sowards, G. Hatheway, K. L. Jackson et al.',
+      sub: 'P. Kheradmand, K. K. Yamamoto, E. Webster, K. Sowards, G. Hatheway, K. L. Jackson, S. Zani Jr., J. A. Raffi, D. N. Ayala-Peacock, S. R. Silva, J. D. Bertram, Y. Chitalia',
       desc: 'Design evaluation and pilot study of a tendon-driven steerable stylet for brachytherapy, building on earlier steerable-needle work.',
       link: 'https://www.worldscientific.com/doi/abs/10.1142/S2424905X2650011X',
       linkLabel: 'View Paper →'
@@ -2351,10 +2351,10 @@
 
   const pubsSimulators = [
     {
-      meta: 'In progress',
+      meta: 'Under Review',
       title: '3DVasc: Customizable and Low-Cost 3D-Printed Vasculature Model for Resident Suture Training',
       sub: '',
-      desc: 'Placeholder \u2014 I couldn\u2019t find a public record of this one yet. Send over the venue/year and a link and I\u2019ll fill it in.',
+      desc: '',
       link: null,
       linkLabel: 'Link coming soon'
     },
@@ -2554,7 +2554,7 @@
             <h4 class="proj-title">${it.title}</h4>
             ${it.meta ? `<span class="proj-meta">${it.meta}</span>` : it.course ? `<span class="proj-meta">${/Present/i.test(it.term) ? `<span class="is-current">${it.term}</span>` : it.term} \u00b7 ${it.course}</span>` : ''}
             ${it.sub ? `<p class="proj-sub">${it.sub}</p>` : ''}
-            <p class="proj-desc">${it.desc}</p>
+            ${it.desc ? `<p class="proj-desc">${it.desc}</p>` : ''}
             ${hasLink
               ? `<a class="proj-link" href="${it.link}" target="_blank" rel="noopener">${it.linkLabel || 'View project \u2192'}</a>`
               : ((it.course || it.meta) ? '' : '<span class="proj-link is-todo">Add link</span>')}
@@ -2571,7 +2571,7 @@
   const bodyRegions = {
     brain:       { name: 'Brain',       color: '#8b6cf0' },
     vasculature: { name: 'Vasculature', color: '#ef4a5f' },
-    ribcage:     { name: 'Rib cage',    color: '#1fa3d6' },
+    ribcage:     { name: 'Thorax',       color: '#1fa3d6' },
     abdomen:     { name: 'Abdomen',     color: '#26b585' },
     hpb:         { name: 'HPB Organs',  color: '#e8912a', sub: 'Liver · Gallbladder · Pancreas' },
     pelvis:      { name: 'Pelvis',      color: '#4f5bd5' },
@@ -2686,7 +2686,7 @@
     { slug: 'hybrid-continuum-robots', num: '02', title: 'Hybrid Continuum Robots', colors: ['rgba(18,160,166,.95)', 'rgba(36,112,196,.90)'],
       overview: 'Continuum robots that combine concentric tubes, tendons, and steerable end-effectors to reach deep anatomy through small openings such as the endonasal corridor. Projects range from the tendon-actuated concentric tube endonasal robot (TACTER) to steerable stylets for brachytherapy.',
       items: [
-        { year: 2026, meta: 'Journal of Medical Robotics Research · 2026', sub: 'P. Kheradmand, K. K. Yamamoto, E. Webster, K. Sowards, G. Hatheway, K. L. Jackson et al.',
+        { year: 2026, meta: 'Journal of Medical Robotics Research · 2026', sub: 'P. Kheradmand, K. K. Yamamoto, E. Webster, K. Sowards, G. Hatheway, K. L. Jackson, S. Zani Jr., J. A. Raffi, D. N. Ayala-Peacock, S. R. Silva, J. D. Bertram, Y. Chitalia',
           title: 'The OncoReach Stylet for Brachytherapy: Design Evaluation and Pilot Study',
           desc: 'Design evaluation and pilot study of a tendon-driven steerable stylet for brachytherapy, building on earlier steerable-needle work.',
           link: 'https://www.worldscientific.com/doi/abs/10.1142/S2424905X2650011X', linkLabel: 'View Paper →' },
@@ -2705,6 +2705,9 @@
     { slug: 'medical-education', alias: 'medical-simulators', num: '03', title: 'Medical Education', bodyMap: true, colors: ['rgba(70,108,226,.95)', 'rgba(104,84,214,.90)'],
       overview: 'High-fidelity, low-cost simulators for surgical training, built with patient-specific 3D printing and silicone molding at Duke’s Surgical Education and Activities Lab (SEAL). Projects include insufflatable abdominal environments, vasculature models for suture training, and procedure-specific trainers.',
       items: [
+        { year: 2026, meta: 'Under Review',
+          regions: ['vasculature'],
+          title: '3DVasc: Customizable and Low-Cost 3D-Printed Vasculature Model for Resident Suture Training' },
         { year: 2026, meta: 'Surgical Innovation · 2026', sub: 'O. Oladokun, K. K. Yamamoto, D. Chen, L. Triplett, S. Barter, C. Reid, T. J. Zachem, B. P. Mann, K. L. Jackson, S. Zani',
           regions: ['abdomen'],
           title: 'Insufflatable Modular Abdominal Simulation Environment (MASE) for Surgical Training Simulation',
@@ -2715,7 +2718,16 @@
           regions: ['abdomen'],
           title: 'Low-Cost, Patient-Derived, and Insufflatable Modular Abdominal Simulation Environment (MASE) for Surgical Training',
           media: [{ src: 'research/medical%20education/ACS_MASE.jpg', caption: 'ACS Surgeons and Engineers 2026, Chicago IL' }] },
-        { year: 2026, meta: 'Journal of Medical Robotics Research · 2026', sub: 'P. Kheradmand, K. K. Yamamoto, E. Webster, K. Sowards, G. Hatheway, K. L. Jackson et al.',
+        { year: 2025, meta: 'ACS Surgeons and Engineers 2025', sub: 'D. Chari-Letts, K. K. Yamamoto*, O. Oladokun, W. Chen, L. Triplett, K. L. Jackson, S. Zani',
+          regions: ['ribcage'],
+          title: 'Dynamic Patient-Specific ED Thoracotomy Model for Surgical Training' },
+        { year: 2024, meta: 'ACS Surgical Simulation Summit 2024', sub: 'O. Oladokun*, K. K. Yamamoto, E. Kusa, P. J. Codd, S. Zani',
+          regions: ['hpb'],
+          title: 'Development of a Patient-Specific Hydrogel Liver Phantom with Intrahepatic Vasculature Architecture' },
+        { year: 2027, meta: 'ACS Innovation Summit 2027', sub: 'S. Gao, K. K. Yamamoto, M. C. Soto, L. Alexis, K. Gao, A. Chen, S. Zani, K. L. Jackson',
+          regions: ['hpb'],
+          title: 'Dissolvable Core-Assisted Molding (DCM) \u2013 Gallbladder Model Towards Fluid-Bearing Organ Simulators' },
+        { year: 2026, meta: 'Journal of Medical Robotics Research · 2026', sub: 'P. Kheradmand, K. K. Yamamoto, E. Webster, K. Sowards, G. Hatheway, K. L. Jackson, S. Zani Jr., J. A. Raffi, D. N. Ayala-Peacock, S. R. Silva, J. D. Bertram, Y. Chitalia',
           regions: ['pelvis'],
           title: 'The OncoReach Stylet for Brachytherapy: Design Evaluation and Pilot Study',
           desc: 'Design evaluation and pilot study of a tendon-driven steerable stylet for brachytherapy, building on earlier steerable-needle work.',
@@ -2726,13 +2738,9 @@
           title: 'Patient-Specific and Insufflatable Sacrocolpopexy Trainer',
           desc: 'Named one of ten finalists for the 2026 American College of Surgeons (ACS) DIY Model Competition.' },
         { year: 2026, meta: 'ACS DIY Model Competition · Finalist, 2026',
-          regions: ['forearm', 'vasculature'],
+          regions: ['forearm'],
           title: 'Low-Cost, Ultrasound-Compatible, Peripheral Venous and Arterial Line (PVAL) Model',
           desc: 'Named one of ten finalists for the 2026 American College of Surgeons (ACS) DIY Model Competition.' },
-        { year: 2026, meta: 'In progress',
-          regions: ['vasculature'],
-          title: '3DVasc: Customizable and Low-Cost 3D-Printed Vasculature Model for Resident Suture Training',
-          desc: 'A customizable, low-cost 3D-printed vasculature model for resident suture training.' },
         { year: 2026, meta: 'Association for Surgical Education (ASE) 2026', sub: 'K. K. Yamamoto, K. Gao, S. Barter, S. Thornton Jr., C. Reid, B. Gilmore, S. Zani Jr., K. L. Jackson',
           regions: ['vasculature'],
           title: '3D Printable, Customizable, and Low-Cost Vascular Model for Resident Suture Training',
@@ -2747,6 +2755,16 @@
           title: 'Designing a Brain Phantom Model and Surgical Simulation System for Testing Surgical Robots',
           desc: 'A hydrogel brain phantom built from patient CT scans: the scans become a 3D volume, brain, skull and ventricle molds are resin 3D printed, and the molds are cast into a phantom model for testing surgical robots.',
           media: ['research/undergrad/hydrogel2.png', 'research/undergrad/hydrogel.jpg'] }
+      ],
+      eduItems: [
+        { year: 2026, meta: 'Journal of Surgical Education', sub: 'K. Gao, S. Thornton, S. Barter, O. Oladokun, K. K. Yamamoto, L. Triplett, S. Peeler, K. L. Jackson',
+          title: 'Robotic March Madness: A Gamified Approach to Enhancing Resident Engagement in Robotic Surgical Simulation' },
+        { year: 2026, meta: 'Journal of Surgical Education', sub: 'D. Chen, S. W. Thornton, A. L. Soto, K. K. Yamamoto, C. Reid, K. Gao, S. Barter, K. L. Jackson',
+          title: 'Becoming a Two-Handed Surgeon: Comparing Non-Dominant Hand Strength and Dexterity Across Training Levels' },
+        { year: 2026, meta: 'ACS Surgeons and Engineers 2026', sub: 'C. Reid*, S. Glomski, Z. Moore, J. D. Bertram, K. K. Yamamoto, S. Oca, S. Barter, S. Zani Jr., K. L. Jackson',
+          title: 'Automated Surgical Knot-Tying Skill Assessment Tool Using Computer Vision' },
+        { year: 2025, meta: 'ISMR 2025', sub: 'C. R. Reid*, A. Haughey, S. Barter, K. K. Yamamoto, S. Thornton, K. L. Jackson, S. Zani, J. D. Bertram, B. P. Mann',
+          title: 'Dynamic Motion Metrics for Objective Evaluation of Laparoscopic Camera Navigation Skill' }
       ] },
     { slug: 'undergraduate-research', num: '04', title: 'Undergraduate Research',
       note: { lead: 'Georgia Tech RoboMed Lab, 2018 - 2023', text: 'My introduction to Continuum Robots, Tendon-Actuated Tool Design,\nand Phantom Modeling' }, colors: ['rgba(136,86,224,.95)', 'rgba(168,96,208,.90)'],
